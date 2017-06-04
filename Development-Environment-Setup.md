@@ -9,7 +9,7 @@ Much of the information on this page is copied or otherwise borrowed from [Tom's
 - [Orange Pi ](http://orangepi.com/)
 - USB to Serial TTL Cable ([I've been using this one](https://www.amazon.com/gp/product/B00QT7LQ88/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1))
 - Micro SD Card and Adapter ([I've been using this one](https://www.amazon.com/gp/product/B01BXA64P0/ref=oh_aui_detailpage_o04_s01?ie=UTF8&psc=1))
-- Ethernet Cable
+- Ethernet Cable (If your board has an Ethernet Port)
 - Power Adapter ([I've been using this one](https://www.amazon.com/gp/product/B01D1HFM7O/ref=oh_aui_detailpage_o04_s00?ie=UTF8&psc=1))
 - (Recommended) Power Strip  
   
@@ -18,8 +18,28 @@ The power strip is recommended for easy power cycling of the orange-pi. It does 
 # Setting Up the TTL Cable for Serial I/O
 There are lots of ways to form serial connections to other machines or devices like putty, cygwin, etc. I am using 'screen', so that is what I will demonstrate below. If you already have a preferred serial connection application then feel free to use it instead.
 
+## Which Cables Go Where
+You will have to locate the GPIO pins designated to serial I/O for [your flavor of orange pi](http://www.orangepi.org/). On some boards they are part of the main GPIO pin array. On the orange pi one and orange pi lite they are separate pins labeled _TX_, _RX_, and _GND_ next to the ethernet port or one of the usb ports.  
+  
+The serial end of the cable is color coded and should attach as follows:  
+- white: TX
+- green: RX
+- black: GND
 
-
+## Creating a Serial Terminal Session with Screen
+1. Install the 'screen' linux utility.  
+> sudo apt-get install screen  
+  
+2. Plug in the Serial TTL to USB cable as described above. 
+3. Identify the device folder the the cable. This can be done by checking the tty devices both before and after plugging in the cable with
+> ls /dev/tty*   
+  
+On my machine it is /dev/ttyUSB0.   
+  
+4. Open up a new linux terminal for the session. Ctrl+alt+t and Ctrl+shift+t are useful shortcuts.   
+5. Start a screen session to your tty device with a baud rate of 115200.
+> sudo screen /dev/_<your_tty_device>_ 115200  
+  
 # U-Boot
 Tom has instructions on how to set this up
 [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html). They are summarized below.
