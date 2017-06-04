@@ -64,6 +64,7 @@ or /dev/sdb1.
 > sync   
 
 ## Configuring U-Boot on the Orange-Pi
+**TODO: This will have to change for orange pi lite because it doesn't have ethernet port **
 Now that you have a bootable SD Card it is time to set up the orange pi for network booting.  
   1. Insert your SD-Card into the orange pi.
   2. With a serial terminal session on, turn on the orange-pi. You should see some output from u-boot.
@@ -71,6 +72,8 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
   4. Issue the following commands:
 > setenv bootaddr 0x40000000  
 > setenv boot_file xinu.bin  
+> setenv ipaddr ipaddr=192.168.0.3  
+> setenv serverip serverip=192.168.0.2  
 > setenv boot_xinu echo Booting Xinu via tftp; tftpboot ${boot_file}; go \${bootaddr}  
 > setenv bootcmd run boot_xinu  
 > saveenv  
@@ -78,7 +81,8 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
   5. Before restarting, get the MAC address for your network interface with
 > env print ethaddr  
 
-# Setting Up a TFTP Server for Xinu Networking Booting
+# Setting Up a TFTP Server for Xinu Network Booting
+
 
 # Downloading and Building Xinu
 ## Installing necessary Packages
