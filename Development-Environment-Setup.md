@@ -14,11 +14,21 @@ Much of the information on this page is copied or otherwise borrowed from [Tom's
 - (Recommended) Power Strip
 
 # U-Boot
-
+Tom has instructions on how to set this
+[here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html). They are summarized below.
 ## Downloading and Building U-Boot
-This can be a tricky process. Tom has helpful instructions on how to do this [here](http://cholla.mmto.org/orange_pi/boot/build_uboot.html). Ultimately, it is easier and faster to simply download the pre-build binary for your orange-pi board here(TODO:link). 
+This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-build binary for your orange-pi board here(TODO:link).
+
+If that is not possible, Tom has helpful instructions on how to do this [here](http://cholla.mmto.org/orange_pi/boot/build_uboot.html). 
 
 ## Configuring Your Micro-SD Card
+A decent tutorial on this is given by orangepi.org [here](http://www.orangepi.org/Docs/Settingup.html). I have summarized it below.
+1. Plug in your SD-Card/Adapter pair.
+2. Find out the device file identity of your SD-Card/Adapter pair. On my machine it usually shows up as /dev/sdb
+or /dev/sdb1. 
+sudo fdisk -l 
+(Note: if you are still in doubt about which device it is, you can do 'ls /dev/sd*' before inserting the SD card and after to see which device folder appeared when the SD card was inserted.
+3. Write u-boot onto the SD card
 
 ## Configuring U-Boot on the Orange-Pi
 
