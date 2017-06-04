@@ -1,7 +1,7 @@
 # Introduction
 
 ## Summary
-*TODO: This page is intended to guide you in setting up your development environment for the orange pi blah blah blah Ubuntu 16.04 blah blah blah
+This page is intended to guide you in setting up your development environment for the orange pi. Instructions are relevant for Ubuntu 16.04 and may have to be adjusted for other front end development machines.
 
 ## Necessary Materials
 - [Orange Pi ](http://orangepi.com/)
