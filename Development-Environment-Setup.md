@@ -5,7 +5,7 @@
 
 ## Necessary Materials
 - Orange Pi **TODO: links for everything
-- Serial TTL cable
+- Serial TTL cable ([I use this one](https://www.amazon.com/gp/product/B00QT7LQ88/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1))
 - Ethernet Cable
 - Power Adapter
 - (Recommended) Power Strip
