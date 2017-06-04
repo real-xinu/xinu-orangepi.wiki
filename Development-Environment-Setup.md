@@ -4,8 +4,7 @@
 *TODO: This page is intended to guide you in setting up your development environment for the orange pi blah blah blah Ubuntu 16.04 blah blah blah
 
 ## Necessary Materials
-- Orange Pi **TODO: links for everything
-- Serial TTL cable ([I use this one](https://www.amazon.com/gp/product/B00QT7LQ88/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1))
+- Orange Pi **TODO: links for everything[Orange Pi ](http://orangepi.com/)https://www.amazon.com/gp/product/B00QT7LQ88/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1))
 - Ethernet Cable
 - Power Adapter
 - (Recommended) Power Strip
