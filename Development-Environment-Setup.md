@@ -78,6 +78,8 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
 > setenv bootcmd run boot_xinu  
 > saveenv  
   
+Now, the orange pi should always look for a boot file named _xinu.bin_ in you computer's /var/lib/tftpboot directory.   
+  
   5. Before restarting, get the MAC address for your network interface with
 > env print ethaddr  
 
@@ -96,9 +98,10 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
 >	server-name "_<ubuntuserver.$USER.lan>_";  
 >	filename "orange.bin";  
 >   }  
-
-Now, the orange pi should always look for a boot file named _xinu.bin_ in you computer's /var/lib/tftpboot directory.
-
+  
+4. Restart servers:
+> sudo service isc-dhcp-server restart  
+  
 # Downloading and Building Xinu
 Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/start.html). They are summarized below.
 
@@ -124,7 +127,7 @@ Here are a couple of nice things to add to your ~/.bashrc or ~/.bash_aliases tha
 > alias cmt='make clean; make; pibin xinu.bin; pieth'  
 > alias test='pibin xinu.bin; pieth'  
   
-> # copy executeable to tftp directory for orange pi  
+> \# copy executeable to tftp directory for orange pi  
 > function pibin { # file to be copied  
 >   echo "copying $1 for orange pi tftp boot"  
 >   sudo rm /var/lib/tftpboot/$1  
