@@ -49,6 +49,9 @@ This can be a tricky process. Ultimately, it is easier and faster to simply down
 
 If that is not possible, refer to the 'Build U-Boot' section of Tom's notes [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html).
 
+Note: before building u-boot you will need the arm cross compiler toolchain:
+> sudo apt-get install gcc-arm-linux-gnueabihf
+
 ## Configuring Your Micro-SD Card
 A decent tutorial on this is given by orangepi.org [here](http://www.orangepi.org/Docs/Settingup.html). I have summarized it below.
 1. Plug in your SD-Card/Adapter pair.
@@ -71,22 +74,66 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
   4. Issue the following commands:
 > setenv bootaddr 0x40000000  
 > setenv boot_file xinu.bin  
-> setenv boot_xinu echo Booting Xinu via dhcp/tftp; dhcp; tftpboot ${boot_file}; go \${bootaddr}  
+> setenv boot_xinu echo Booting Xinu via dhcp/tftp; dhcp; go \${bootaddr}  
 > setenv bootcmd run boot_xinu  
 > saveenv  
   
   5. Before restarting, get the MAC address for your network interface with
 > env print ethaddr  
 
-# Setting Up a TFTP Server for Xinu Network Booting
-** TODO: set up TFTP server on linux
-** TODO: configure u-boot to use front-end ip address as tftp serverip
+# Setting up a DHCP/TFTP for Xinu Network Booting
+1. Install a DHCP server.  
+> sudo apt-get install udhcpd  
+  
+2. Install a TFTP server.  
+> sudo apt-get install tftpd  
+  
+3. In the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) add the following:
+> host orangepi {  
+>	hardware ethernet _<orange_pi_eth_addr>_;  
+>	fixed-address 192.168.0.61;  
+>	option host-name "orangepi";  
+>	server-name "_<ubuntuserver.$USER.lan>_";  
+>	filename "orange.bin";  
+>   }  
+
+Now, the orange pi should always look for a boot file named _xinu.bin_ in you computer's /var/lib/tftpboot directory.
 
 # Downloading and Building Xinu
+Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/start.html). They are summarized below.
+
 ## Installing necessary Packages
-- cross compiler
-- lex yy etc
+The first time you try to build, you may get some errors when the Xinu Makefile calls certain programs it assumes you have installed. You will have to install these packages as you go based on the error output. Here are some packages you definitely need:
+> sudo apt-get install gcc-arm-linux-gnueabihf flex bison flex-devel
+
 ## Building Xinu
-- compile/
-- make clean; make
+1. Pull the xinu-orangepi source code.
+> git clone https://github.com/real-xinu/xinu-orangepi.git  
+  
+2. From the _compile_ directory in the xinu-orangepi repository, build Xinu with:  
+> make clean; make  
+
+Note: It is best to always always **always** clean before you build. I almost never run _make_ alone, but rather, I always run _make clean; make_.
+  
+3. Make sure you copy the resulting _xinu.bin_ file to your _/var/lib/tftpboot_ directory and then power cycle the orange pi and you should hopefully see Xinu come alive :)
+ 
 ## Some helpful aliases and bash functions
+Here are a couple of nice things to add to your ~/.bashrc or ~/.bash_aliases that will make life a little easier:
+
+> alias piscreen='sudo screen /dev/ttyUSB0 115200'  
+> alias cmt='make clean; make; pibin xinu.bin; pieth'  
+> alias test='pibin xinu.bin; pieth'  
+  
+> # copy executeable to tftp directory for orange pi  
+> function pibin { # file to be copied  
+>   echo "copying $1 for orange pi tftp boot"  
+>   sudo rm /var/lib/tftpboot/$1  
+>   sudo cp $1 /var/lib/tftpboot/$1  
+> }  
+
+The _piscreen_ alias makes it easy to start up a screen session. You will just have to adjust 'ttyUSB0' to whatever name applies to your TTL-USB cable.  
+  
+The _cmt_ alias (_clean, make, test_) is the one I use the most. After making a change to source code, you can just type _cmt_ and then power cycle the orange pi and everything else is taken care of.
+
+The _test_ alias and the _pibin_ function work together to automatically copy your _xinu.bin_ to the appropriate tftp directory for u-boot to find. Technically, the _rm_ in _pibin_ isn't necessary, but I find it helps me from going crazy when a build fails with _cmt_ but I don't notice it. This way, the old _xinu.bin_ file that was in the tftp directory is erased so that u-boot fails rather than loading the old _xinu.bin_ and making me think I am crazy when the changes I just made don't have any effect. 
+
