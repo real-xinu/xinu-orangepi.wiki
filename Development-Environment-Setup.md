@@ -85,7 +85,7 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
 
 # Setting up a DHCP/TFTP for Xinu Network Booting
 1. Install a DHCP server.  
-> sudo apt-get install udhcpd  
+> sudo apt-get install isc-dhcp-server 
   
 2. Install a TFTP server.  
 > sudo apt-get install tftpd  
