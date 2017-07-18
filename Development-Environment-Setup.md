@@ -94,7 +94,7 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
 >	fixed-address 192.168.0.61;  
 >	option host-name "orangepi";  
 >	server-name "_<ubuntuserver.$USER.lan>_";  
->	filename "orange.bin";  
+>	filename "xinu.bin";  
 >   }  
   
 4. Restart servers:
