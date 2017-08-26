@@ -45,7 +45,7 @@ Tom has instructions on how to set this up
 [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html). They are summarized below.
 
 ## Downloading and Building U-Boot
-This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-build binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, refer to the 'Build U-Boot' section of Tom's notes [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html).
+This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-built binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, refer to the 'Build U-Boot' section of Tom's notes [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html).
 
 Note: before building u-boot you will need the arm cross compiler toolchain:
 > sudo apt-get install gcc-arm-linux-gnueabihf
