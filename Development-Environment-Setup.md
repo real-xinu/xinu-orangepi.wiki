@@ -83,7 +83,8 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
   5. Before restarting, get the MAC address for your network interface with
 > env print ethaddr  
 
-# Setting up a DHCP Server for Xinu Network Booting
+# Setting Up Your Host Machine for Xinu Network Booting
+## DHCP Server
 1. Install a DHCP server.  
 > sudo apt-get install isc-dhcp-server 
   
@@ -96,7 +97,6 @@ network set up. When doing this, I found the comments to be adequately verbose a
 3. In the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) add the following:
 > host orangepi {  
 >	hardware ethernet _<orange_pi_eth_addr>_;  
->	fixed-address 192.168.0.61;  
 >	option host-name "orangepi";  
 >	server-name "_<ubuntuserver.$USER.lan>_";  
 >	filename "xinu.bin";  
@@ -104,6 +104,8 @@ network set up. When doing this, I found the comments to be adequately verbose a
   
 4. Restart server:
 > sudo service isc-dhcp-server restart  
+
+## TFTP Server
   
 # Downloading and Building Xinu
 Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/start.html). They are summarized below.
