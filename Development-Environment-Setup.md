@@ -73,15 +73,15 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
   3. Interrupt the u-boot count-down by typing any character as suggested.
   4. Issue the following commands:
 > setenv bootaddr 0x40000000  
-> setenv boot_file xinu.bin  
-> setenv boot_xinu echo Booting Xinu via dhcp/tftp; dhcp; go \${bootaddr}  
-> setenv bootcmd run boot_xinu  
+> setenv bootfile xinu.bin  
+> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}"  
+> setenv bootcmd "run bootxinu"  
 > saveenv  
   
 Now, the orange pi should always look for a boot file named _xinu.bin_ in you computer's /var/lib/tftpboot directory.   
   
   5. Before restarting, get the MAC address for your network interface with
-> env print ethaddr  
+> printenv ethaddr  
 
 # Setting Up Your Host Machine for Xinu Network Booting
 ## DHCP Server
