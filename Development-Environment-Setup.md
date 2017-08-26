@@ -106,13 +106,13 @@ network set up. When doing this, I found the comments to be adequately verbose a
 I then added this subnet configuration. Feel free to use this as a template and edit values for your network configuration as needed:
 
 > subnet 192.168.0.0 netmask 255.255.255.0 { \
->   interface enp4s0;   
->   range 192.168.0.0 192.168.0.254;
->   option domain-name-servers ubuntuserver.USER.lan; 
->   option domain-name "USER.lan";
->   option broadcast-address 192.168.0.255;
->   default-lease-time 600;
->   max-lease-time 7200;
+>   interface enp4s0;   \
+>   range 192.168.0.0 192.168.0.254; \
+>   option domain-name-servers ubuntuserver.USER.lan; \
+>   option domain-name "USER.lan"; \
+>   option broadcast-address 192.168.0.255; \
+>   default-lease-time 600; \
+>   max-lease-time 7200; \
 > }
 
 
@@ -145,13 +145,13 @@ I then added this subnet configuration. Feel free to use this as a template and 
 ## Optional Default Values
 If you are just trying to get things up and running and are not too concerned about dynamic IP addresses, then you can set default values in u-boot so that DHCP isn't necessary. Go back to the u-boot environment set up mode you used to configure u-boot above and enter:
 
-> setenv ipaddr=<IP_ADDRESS>
-> setenv serverip=<ETH_IF_ADDRESS>
+> setenv ipaddr=<IP_ADDRESS> \
+> setenv serverip=<ETH_IF_ADDRESS> \
 > saveenv
 
 This sets the orange pi's default IP address to IP_ADDRESS and tells is to look for any server at the default IP address ETH_IF_ADDRESS, which is the address of your computer's ethernet interface. You can then modify the boot command to skip the DHCP step and jump straight to TFTP:
 
-> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}" 
+> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}" \ 
 > saveenv
 
 While this isn't the preferred network booting configuration in a production type environment, like the Xinu lab, it will get things going for you on your local machine.
