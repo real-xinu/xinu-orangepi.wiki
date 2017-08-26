@@ -108,6 +108,8 @@ network set up. When doing this, I found the comments to be adequately verbose a
 ## TFTP Server
 1. Install a TFTP server.  
 > sudo apt-get install tftpd-hpa
+2. Restart server:
+> sudo service tftpd-hpa restart
 
 # Downloading and Building Xinu
 Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/start.html). They are summarized below.
