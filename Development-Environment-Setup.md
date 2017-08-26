@@ -151,7 +151,8 @@ If you are just trying to get things up and running and are not too concerned ab
 
 This sets the orange pi's default IP address to IP_ADDRESS and tells is to look for any server at the default IP address ETH_IF_ADDRESS, which is the address of your computer's ethernet interface. You can then modify the boot command to skip the DHCP step and jump straight to TFTP:
 
-> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}" \ 
+> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}" 
+
 > saveenv
 
 While this isn't the preferred network booting configuration in a production type environment, like the Xinu lab, it will get things going for you on your local machine.
