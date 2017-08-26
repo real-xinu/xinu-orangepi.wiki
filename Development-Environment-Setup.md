@@ -74,7 +74,7 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
   4. Issue the following commands:
 > setenv bootaddr 0x40000000  
 > setenv bootfile xinu.bin  
-> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}"  
+> setenv bootxinu "echo Booting \${bootfile} via TFTP; dhcp; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}"  
 > setenv bootcmd "run bootxinu"  
 > saveenv  
   
@@ -84,15 +84,29 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
 > printenv ethaddr  
 
 # Setting Up Your Host Machine for Xinu Network Booting
+Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/u-boot/installing.html). This part of the set up is dependent on your particular network configuration. A very general example is provided below, but it is likely that you will have to do further research and troubleshooting to get things working on your system.
+
 ## DHCP Server
 1. Install a DHCP server.  
 > sudo apt-get install isc-dhcp-server 
   
 2. You will have to edit the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) to fit your particular
 network set up. When doing this, I found the comments to be adequately verbose and helpful. _Read through this file very carefully and edit flags variables as needed._ I had to edit the following:
-* options domain-name "$USER.lan"; 
-* option domain-name-servers ubuntuserver.$USER.lan;
+* options domain-name "<USER>.lan"; 
+* option domain-name-servers ubuntuserver.<USER>.lan;
 * uncomment the _authoritative_ flag
+
+I then added this subnet configuration. Feel free to use this as a template and edit values for your network configuration as needed:
+> subnet 192.168.0.0 netmask 255.255.255.0 {
+>   interface enp4s0;   # or eth0...
+>   range 192.168.0.0 192.168.0.254;
+>   option domain-name-servers ubuntuserver.<USER>.lan; 
+>   option domain-name "<USER>.lan";
+>   option broadcast-address 192.168.0.255;
+>   default-lease-time 600;
+>   max-lease-time 7200;
+> }
+
 
 3. In the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) add the following:
 > host orangepi {  
@@ -105,11 +119,25 @@ network set up. When doing this, I found the comments to be adequately verbose a
 4. Restart server:
 > sudo service isc-dhcp-server restart  
 
+**NOTE**: Before restarting, make sure that your ethernet interface has an IP address in the range defined for the subnet in your dhcpd.conf file. Otherwise, the service will fail to start. Again, this depends on your particular network configuration. If, like me, you are connecting directly to the orange pi on you ethernet interface and nothing else, then you may have to assign the interface an IP address in this range:
+> sudo ifconfig <INTERFACE_NAME> <IP_ADDRESS> netmask <NETMASK>
+
 ## TFTP Server
 1. Install a TFTP server.  
 > sudo apt-get install tftpd-hpa
 2. Restart server:
 > sudo service tftpd-hpa restart
+
+## Optional Default Values
+If you are just trying to get things up and running and are not too concerned about dynamic IP addresses, then you can set default values in u-boot so that DHCP isn't necessary. Go back to the u-boot environment set up mode you used to configure u-boot above and enter:
+> setenv ipaddr=<IP_ADDRESS>
+> setenv serverip=<ETH_IF_ADDRESS>
+> saveenv
+This sets the orange pi's default IP address to IP_ADDRESS and tells is to look for any server at the default IP address ETH_IF_ADDRESS, which is the address of your computer's ethernet interface. You can then modify the boot command to skip the DHCP step and jump straight to TFTP:
+> setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}" 
+> saveenv
+
+While this isn't the preferred network booting configuration in a production type environment, like the Xinu lab, it will get things going for you on your local machine.
 
 # Downloading and Building Xinu
 Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/start.html). They are summarized below.
