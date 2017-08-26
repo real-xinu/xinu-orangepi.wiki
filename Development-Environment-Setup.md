@@ -5,6 +5,8 @@ This page is intended to guide you in setting up your development environment fo
 
 Much of the information on this page is copied or otherwise borrowed from [Tom's very helpful orange pi notes](http://cholla.mmto.org/orange_pi/). If/when you find holes in the information on this page, Tom's notes are a good first place to check for more in depth information.
 
+The instructions here are made mostly from memory of when I got this set up running on my particular machine in my particular network configuration. Therefore, these instructions are far from infallible. It is likely that you will need to extra research/reading and troubleshooting to get all of these steps working properly for your particular development environment.
+
 ## Necessary Materials
 - [Orange Pi ](http://orangepi.com/)
 - USB to Serial TTL Cable ([I've been using this one](https://www.amazon.com/gp/product/B00QT7LQ88/ref=oh_aui_detailpage_o03_s00?ie=UTF8&psc=1))
@@ -81,13 +83,16 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
   5. Before restarting, get the MAC address for your network interface with
 > env print ethaddr  
 
-# Setting up a DHCP/TFTP for Xinu Network Booting
+# Setting up a DHCP Server for Xinu Network Booting
 1. Install a DHCP server.  
 > sudo apt-get install isc-dhcp-server 
   
-2. Install a TFTP server.  
-> sudo apt-get install tftpd  
-  
+2. You will have to edit the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) to fit your particular
+network set up. When doing this, I found the comments to be adequately verbose and helpful. _Read through this file very carefully and edit flags variables as needed._ I had to edit the following:
+* options domain-name "$USER.lan"; 
+* option domain-name-servers ubuntuserver.$USER.lan;
+* uncomment the _authoritative_ flag
+
 3. In the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) add the following:
 > host orangepi {  
 >	hardware ethernet _<orange_pi_eth_addr>_;  
@@ -97,7 +102,7 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
 >	filename "xinu.bin";  
 >   }  
   
-4. Restart servers:
+4. Restart server:
 > sudo service isc-dhcp-server restart  
   
 # Downloading and Building Xinu
