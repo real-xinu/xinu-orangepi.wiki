@@ -105,7 +105,7 @@ network set up. When doing this, I found the comments to be adequately verbose a
 
 I then added this subnet configuration. Feel free to use this as a template and edit values for your network configuration as needed:
 
-> subnet 192.168.0.0 netmask 255.255.255.0 {
+> subnet 192.168.0.0 netmask 255.255.255.0 { \
 >   interface enp4s0;   
 >   range 192.168.0.0 192.168.0.254;
 >   option domain-name-servers ubuntuserver.USER.lan; 
