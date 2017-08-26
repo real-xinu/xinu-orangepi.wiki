@@ -84,7 +84,8 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
 > printenv ethaddr  
 
 # Setting Up Your Host Machine for Xinu Network Booting
-Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/u-boot/installing.html). This part of the set up is dependent on your particular network configuration. A very general example is provided below, but it is likely that you will have to do further research and troubleshooting to get things working on your system.
+Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/u-boot/installing.html). This part of the set up is dependent on your particular network configuration. A very general example is provided below, but it is likely that you will have to do further research and troubleshooting to get things working on your system. 
+**NOTE**: You should replace "USER" below with your user name.
 
 ## DHCP Server
 1. Install a DHCP server.  
@@ -92,16 +93,16 @@ Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/u-boo
   
 2. You will have to edit the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) to fit your particular
 network set up. When doing this, I found the comments to be adequately verbose and helpful. _Read through this file very carefully and edit flags variables as needed._ I had to edit the following:
-* options domain-name "<USER>.lan"; 
-* option domain-name-servers ubuntuserver.<USER>.lan;
+* options domain-name "USER.lan"; 
+* option domain-name-servers ubuntuserver.USER.lan;
 * uncomment the _authoritative_ flag
 
 I then added this subnet configuration. Feel free to use this as a template and edit values for your network configuration as needed:
 > subnet 192.168.0.0 netmask 255.255.255.0 {
 >   interface enp4s0;   # or eth0...
 >   range 192.168.0.0 192.168.0.254;
->   option domain-name-servers ubuntuserver.<USER>.lan; 
->   option domain-name "<USER>.lan";
+>   option domain-name-servers ubuntuserver.USER.lan; 
+>   option domain-name "USER.lan";
 >   option broadcast-address 192.168.0.255;
 >   default-lease-time 600;
 >   max-lease-time 7200;
@@ -112,7 +113,7 @@ I then added this subnet configuration. Feel free to use this as a template and 
 > host orangepi {  
 >	hardware ethernet _<orange_pi_eth_addr>_;  
 >	option host-name "orangepi";  
->	server-name "_<ubuntuserver.$USER.lan>_";  
+>	server-name "_<ubuntuserver.USER.lan>_";  
 >	filename "xinu.bin";  
 >   }  
   
@@ -161,7 +162,7 @@ Note: It is best to always always **always** clean before you build. I almost ne
 Here are a couple of nice things to add to your ~/.bashrc or ~/.bash_aliases that will make life a little easier:
 
 > alias piscreen='sudo screen /dev/ttyUSB0 115200'  
-> alias cmt='make clean; make; pibin xinu.bin; pieth'  
+> alias cmt='make clean; make; pibin xinu.bin'  
 > alias test='pibin xinu.bin; pieth'  
   
 > \# copy executeable to tftp directory for orange pi  
