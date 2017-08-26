@@ -106,7 +106,9 @@ network set up. When doing this, I found the comments to be adequately verbose a
 > sudo service isc-dhcp-server restart  
 
 ## TFTP Server
-  
+1. Install a TFTP server.  
+> sudo apt-get install tftpd-hpa
+
 # Downloading and Building Xinu
 Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/start.html). They are summarized below.
 
