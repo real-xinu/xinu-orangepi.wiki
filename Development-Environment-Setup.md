@@ -50,6 +50,7 @@ Tom has instructions on how to set this up
 This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-built binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, refer to the 'Build U-Boot' section of Tom's notes [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html).
 
 Note: before building u-boot you will need the arm cross compiler toolchain:
+
 > sudo apt-get install gcc-arm-linux-gnueabihf
 
 ## Configuring Your Micro-SD Card
@@ -57,11 +58,13 @@ A decent tutorial on this is given by orangepi.org [here](http://www.orangepi.or
 1. Plug in your SD-Card/Adapter pair.
 2. Find out the device file identity of your SD-Card/Adapter pair. On my machine it usually shows up as /dev/sdb
 or /dev/sdb1.   
+
 > sudo fdisk -l   
 
 (Note: if you are still in doubt about which device it is, you can do 'ls /dev/sd*' before inserting the SD card and after to see which device folder appeared when the SD card was inserted.    
    
 3. Write u-boot onto the SD card    
+
 > dd if=/dev/zero of=/dev/_<SD_Card_device_folder>_ bs=1024 count=2048   
 > dd if=_<u-boot_binary>_ of=/dev/_<SD_Card_device_folder>_ bs=1024 seek=8   
 > sync   
@@ -72,6 +75,7 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
   2. With a serial terminal session on, turn on the orange-pi. You should see some output from u-boot.
   3. Interrupt the u-boot count-down by typing any character as suggested.
   4. Issue the following commands:
+
 > setenv bootaddr 0x40000000  
 > setenv bootfile xinu.bin  
 > setenv bootxinu "echo Booting \${bootfile} via TFTP; dhcp; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}"  
@@ -81,6 +85,7 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
 Now, the orange pi should always look for a boot file named _xinu.bin_ in you computer's /var/lib/tftpboot directory.   
   
   5. Before restarting, get the MAC address for your network interface with
+
 > printenv ethaddr  
 
 # Setting Up Your Host Machine for Xinu Network Booting
@@ -89,6 +94,7 @@ Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/u-boo
 
 ## DHCP Server
 1. Install a DHCP server.  
+
 > sudo apt-get install isc-dhcp-server 
   
 2. You will have to edit the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) to fit your particular
@@ -98,8 +104,9 @@ network set up. When doing this, I found the comments to be adequately verbose a
 * uncomment the _authoritative_ flag
 
 I then added this subnet configuration. Feel free to use this as a template and edit values for your network configuration as needed:
+
 > subnet 192.168.0.0 netmask 255.255.255.0 {
->   interface enp4s0;   # or eth0...
+>   interface enp4s0;   
 >   range 192.168.0.0 192.168.0.254;
 >   option domain-name-servers ubuntuserver.USER.lan; 
 >   option domain-name "USER.lan";
@@ -110,6 +117,7 @@ I then added this subnet configuration. Feel free to use this as a template and 
 
 
 3. In the DHCP server/daemon configuration file (/etc/dhcp/dhcpd.conf) add the following:
+
 > host orangepi {  
 >	hardware ethernet _<orange_pi_eth_addr>_;  
 >	option host-name "orangepi";  
@@ -118,23 +126,31 @@ I then added this subnet configuration. Feel free to use this as a template and 
 >   }  
   
 4. Restart server:
+
 > sudo service isc-dhcp-server restart  
 
 **NOTE**: Before restarting, make sure that your ethernet interface has an IP address in the range defined for the subnet in your dhcpd.conf file. Otherwise, the service will fail to start. Again, this depends on your particular network configuration. If, like me, you are connecting directly to the orange pi on you ethernet interface and nothing else, then you may have to assign the interface an IP address in this range:
+
 > sudo ifconfig <INTERFACE_NAME> <IP_ADDRESS> netmask <NETMASK>
 
 ## TFTP Server
 1. Install a TFTP server.  
+
 > sudo apt-get install tftpd-hpa
+
 2. Restart server:
+
 > sudo service tftpd-hpa restart
 
 ## Optional Default Values
 If you are just trying to get things up and running and are not too concerned about dynamic IP addresses, then you can set default values in u-boot so that DHCP isn't necessary. Go back to the u-boot environment set up mode you used to configure u-boot above and enter:
+
 > setenv ipaddr=<IP_ADDRESS>
 > setenv serverip=<ETH_IF_ADDRESS>
 > saveenv
+
 This sets the orange pi's default IP address to IP_ADDRESS and tells is to look for any server at the default IP address ETH_IF_ADDRESS, which is the address of your computer's ethernet interface. You can then modify the boot command to skip the DHCP step and jump straight to TFTP:
+
 > setenv bootxinu "echo Booting \${bootfile} via TFTP; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}" 
 > saveenv
 
@@ -145,13 +161,16 @@ Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/xinu/
 
 ## Installing necessary Packages
 The first time you try to build, you may get some errors when the Xinu Makefile calls certain programs it assumes you have installed. You will have to install these packages as you go based on the error output. Here are some packages you definitely need:
+
 > sudo apt-get install gcc-arm-linux-gnueabihf flex bison flex-devel
 
 ## Building Xinu
 1. Pull the xinu-orangepi source code.
+
 > git clone https://github.com/real-xinu/xinu-orangepi.git  
   
 2. From the _compile_ directory in the xinu-orangepi repository, build Xinu with:  
+
 > make clean; make  
 
 Note: It is best to always always **always** clean before you build. I almost never run _make_ alone, but rather, I always run _make clean; make_.
