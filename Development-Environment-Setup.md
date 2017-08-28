@@ -78,7 +78,7 @@ Now that you have a bootable SD Card it is time to set up the orange pi for netw
 
 > setenv bootaddr 0x40000000  
 > setenv bootfile xinu.bin  
-> setenv bootxinu "echo Booting \${bootfile} via TFTP; dhcp; tftpboot \${bootaddr} \${bootfile}; go \${bootaddr}"  
+> setenv bootxinu "echo Booting \${bootfile} via TFTP; dhcp \${bootaddr}; go \${bootaddr}"  
 > setenv bootcmd "run bootxinu"  
 > saveenv  
   
