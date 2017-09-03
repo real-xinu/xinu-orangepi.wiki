@@ -47,11 +47,26 @@ Tom has instructions on how to set this up
 [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html). They are summarized below.
 
 ## Downloading and Building U-Boot
-This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-built binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, refer to the 'Build U-Boot' section of Tom's notes [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html).
+This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-built binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, Tom has some notes on this [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html), and I have provide some loose instructions on how to do this below:
 
-Note: before building u-boot you will need the arm cross compiler toolchain:
+Note: before building u-boot you will need the arm cross compiler toolchain. For some reason, I was only able to build u-boot with the 'arm-none-eabi' toolchain. Google searching the issue I had with the other toolchains suggested that is a known bug with certain versions of the gnu arm toolchain. Hopefully, the same thing doesn't happen to you. If it does use:
 
-> sudo apt-get install gcc-arm-linux-gnueabihf
+> sudo apt-get install gcc-arm-none-eabi
+
+Next, download the h3 allwinner linux and u-boot sources:
+
+> git clone https://github.com/orangepi-xunlong/orangepi_h3_linux.git
+
+You _may_ have to edit the file 'build_mainline_uboot.sh' so the the CROSS_COMPILE prefix is correct for you toolchain. E.g. I had to edit this to be 
+
+> CROSS_COMPILE=arm-none-eabi-
+
+You can then build u-boot with
+
+> sudo ./build_mainline_uboot.sh \<orangepi_version\>
+
+where _orangepi_version_ is your flavor of orange pi (e.g. _one_ or _pc_).
+You should then be able to find the u-boot binary at build/uboot/u-boot-sunxi-with-spl.bin.
 
 ## Configuring Your Micro-SD Card
 A decent tutorial on this is given by orangepi.org [here](http://www.orangepi.org/Docs/Settingup.html). I have summarized it below.
