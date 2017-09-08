@@ -164,8 +164,8 @@ I then added this subnet configuration. Feel free to use this as a template and 
 ## Optional Default Values
 If you are just trying to get things up and running and are not too concerned about dynamic IP addresses, then you can set default values in u-boot so that DHCP isn't necessary. Go back to the u-boot environment set up mode you used to configure u-boot above and enter:
 
-> setenv ipaddr=<IP_ADDRESS> \
-> setenv serverip=<ETH_IF_ADDRESS> \
+> setenv ipaddr <IP_ADDRESS> \
+> setenv serverip <ETH_IF_ADDRESS> \
 > saveenv
 
 This sets the orange pi's default IP address to IP_ADDRESS and tells is to look for any server at the default IP address ETH_IF_ADDRESS, which is the address of your computer's ethernet interface. You can then modify the boot command to skip the DHCP step and jump straight to TFTP:
