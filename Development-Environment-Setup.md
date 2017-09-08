@@ -89,7 +89,8 @@ or /dev/sdb1.
 ## Configuring U-Boot on the Orange-Pi
 Now that you have a bootable SD Card it is time to set up the orange pi for network booting.  
   1. Insert your SD-Card into the orange pi.
-  2. With a serial terminal session on, turn on the orange-pi. You should see some output from u-boot.
+  2. With a serial terminal session on, turn on the orange-pi. You should see some output from u-boot. 
+     (Tip: Sometimes the serial/ttl cable connection can get out of sync, producing garbled, half-intelligible output in your screen terminal. When this happens to me, I'm able to fix it by unplugging the usb end of my serial/ttl cable from my computer and then plugging it back in and trying again.)
   3. Interrupt the u-boot count-down by typing any character as suggested.
   4. Issue the following commands:
 
