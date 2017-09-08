@@ -78,7 +78,9 @@ or /dev/sdb1.
 
 (Note: if you are still in doubt about which device it is, you can do 'ls /dev/sd*' before inserting the SD card and after to see which device folder appeared when the SD card was inserted.    
    
-3. Write u-boot onto the SD card. **Warning:** Be very careful with this part. Make sure you are writing to the correct disk device (which is the SD card). If you make a mistake here, you could accidentally overwrite or wipe out your computer's file system. Double check all command before you hit enter. Think carefully about what you are typing. Do not accidentally format the wrong disk.
+3. Write u-boot onto the SD card. 
+
+**Warning:** Be very careful with this part. Make sure you are writing to the correct disk device (which is the SD card). If you make a mistake here, you could accidentally overwrite or wipe out your computer's file system. Double check all commands before you hit enter. Think carefully about what you are typing. Do not accidentally format the wrong disk.
 
 > dd if=/dev/zero of=/dev/_<SD_Card_device_folder>_ bs=1024 count=2048   
 > dd if=_<u-boot_binary>_ of=/dev/_<SD_Card_device_folder>_ bs=1024 seek=8   
