@@ -82,8 +82,8 @@ or /dev/sdb1.
 
 **Warning:** Be very careful with this part. Make sure you are writing to the correct disk device (which is the SD card). If you make a mistake here, you could accidentally overwrite or wipe out your computer's file system. Double check all commands before you hit enter. Think carefully about what you are typing. Do not accidentally format the wrong disk.
 
-> dd if=/dev/zero of=/dev/_<SD_Card_device_folder>_ bs=1024 count=2048   
-> dd if=_<u-boot_binary>_ of=/dev/_<SD_Card_device_folder>_ bs=1024 seek=8   
+> sudo dd if=/dev/zero of=/dev/_<SD_Card_device_folder>_ bs=1024 count=2048   
+> sudo dd if=_<u-boot_binary>_ of=/dev/_<SD_Card_device_folder>_ bs=1024 seek=8   
 > sync   
 
 ## Configuring U-Boot on the Orange-Pi
