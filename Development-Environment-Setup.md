@@ -5,7 +5,7 @@ This page is intended to guide you in setting up your development environment fo
 
 Much of the information on this page is copied or otherwise borrowed from [Tom's very helpful orange pi notes](http://cholla.mmto.org/orange_pi/). If/when you find holes in the information on this page, Tom's notes are a good first place to check for more in depth information.
 
-The instructions here are made mostly from memory of when I got this set up running on my particular machine in my particular network configuration. Therefore, these instructions are far from infallible. It is likely that you will need to extra research/reading and troubleshooting to get all of these steps working properly for your particular development environment.
+The instructions here are made mostly from memory of when I got this set up running on my particular machine in my particular network configuration. Therefore, these instructions are far from infallible. It is likely that you will need to do extra research/reading and troubleshooting to get all of these steps working properly for your particular development environment.
 
 ## Necessary Materials
 - [Orange Pi ](http://orangepi.com/)
