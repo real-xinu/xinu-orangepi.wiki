@@ -2,7 +2,9 @@
 
 ## Technical Reference Manuals
 [ARM Architecture Reference Manual](Docs/arm_arm.pdf)
+
 [ARMv7 A/R Technical Reference Manual](Docs/ARMv7-AR_TRM.pdf)
+
 [Cortex A7 Technical Reference Manual](Docs/CortexA7TRM.pdf)
 
 ## Data Sheets
@@ -16,6 +18,7 @@
 
 ## Generic Interrupt Controller
 [Generic Interrupt Controller Technical Reference Manual](Docs/gictrm.pdf)
+
 [Generic Interrupt Controller Architectures Specification](Docs/gic_architecture_specification.pdf)
 
 ## User Manuals
