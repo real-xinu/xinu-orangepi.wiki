@@ -14,7 +14,7 @@
 [Cortes-A Programmer's Guide](files/CortAProgGuide.pdf)
 
 ## Arm Instructions Set Slides
-[Some Helpful Slides on the ARM Instruction Set Architecture](arm_inst.pdf)
+[Some Helpful Slides on the ARM Instruction Set Architecture](Docs/arm_inst.pdf)
 
 ## Generic Interrupt Controller
 [Generic Interrupt Controller Technical Reference Manual](files/gictrm.pdf)
