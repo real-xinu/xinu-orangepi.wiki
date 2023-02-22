@@ -44,10 +44,10 @@ On my machine it is /dev/ttyUSB0.
   
 # U-Boot
 Tom has instructions on how to set this up
-[here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html). They are summarized below.
+[here](http://cholla.mmto.org/orange_pi/pc_h3/u-boot-images/). They are summarized below.
 
 ## Downloading and Building U-Boot
-This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-built binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, Tom has some notes on this [here](http://cholla.mmto.org/orange_pi/pc/uboot_kyu.html), and I have provide some loose instructions on how to do this below:
+This can be a tricky process. Ultimately, it is easier and faster to simply download the pre-built binary for your orange-pi board [here](http://cholla.mmto.org/orange_pi/u-boot-images/). If that is not possible, Tom has some notes on this [here](http://cholla.mmto.org/orange_pi/pc_h3/pc/uboot_kyu.html), and I have provide some loose instructions on how to do this below:
 
 **Note:** before building u-boot you will need the arm cross compiler toolchain. For some reason, I was only able to build u-boot with the 'arm-none-eabi' toolchain. Google searching the issue I had with the other toolchains suggested that is a known bug with certain versions of the gnu arm toolchain. Hopefully, the same thing doesn't happen to you. If it does use:
 
@@ -108,7 +108,7 @@ Now, the orange pi should always look for a boot file named _xinu.bin_ in you co
 > printenv ethaddr  
 
 # Setting Up Your Host Machine for Xinu Network Booting
-Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/u-boot/installing.html). This part of the set up is dependent on your particular network configuration. A very general example is provided below, but it is likely that you will have to do further research and troubleshooting to get things working on your system. 
+Tom has some helpful notes on this [here](http://cholla.mmto.org/orange_pi/pc_h3/u-boot/installing.html). This part of the set up is dependent on your particular network configuration. A very general example is provided below, but it is likely that you will have to do further research and troubleshooting to get things working on your system. 
 **NOTE**: You should replace "USER" below with your user name.
 
 ## DHCP Server
